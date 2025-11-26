@@ -148,11 +148,21 @@ function App() {
                   </div>
                 )}
 
-                {/* Original Transcription */}
+                {/* Spoken Transcription */}
+                {result.spoken_transcription && (
+                  <div className="space-y-2">
+                    <span className="text-xs font-bold text-purple-400 uppercase tracking-wider">Spoken ({result.language_name})</span>
+                    <div className="p-4 bg-slate-800/50 rounded-xl border border-slate-700/50 text-slate-300 text-sm leading-relaxed">
+                      {result.spoken_transcription}
+                    </div>
+                  </div>
+                )}
+
+                {/* English Translation */}
                 <div className="space-y-2">
-                  <span className="text-xs font-bold text-purple-400 uppercase tracking-wider">Original Transcription</span>
+                  <span className="text-xs font-bold text-purple-400 uppercase tracking-wider">English Translation</span>
                   <div className="p-4 bg-slate-800/50 rounded-xl border border-slate-700/50 text-slate-300 text-sm leading-relaxed">
-                    {result.original_transcription}
+                    {result.english_transcription || result.original_transcription}
                   </div>
                 </div>
 
